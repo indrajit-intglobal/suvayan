@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Shuvayan creates elegant Bengali weddings and memorable celebrations with complete event planning services.">
+  <title>Shuvayan | Wedding & Event Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Parisienne&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --red: #d4160d;
+      --red-dark: #ad100b;
+      --wine: #740e25;
+      --gold: #eaa000;
+      --ink: #202020;
+      --muted: #7b7979;
+      --cream: #fdf8ee;
+      --footer: #1d0203;
+      --line: #efa13b;
+      --container: 1340px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: "Nunito", Arial, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      max-width: var(--container);
+      width: calc(100% - 48px);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 112px;
+      color: #fff;
+      background: rgba(35, 0, 0, .66);
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+    }
+
+    .nav-wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 227px;
+      flex: 0 0 auto;
+    }
+
+    .logo img {
+      width: 227px;
+      height: 78px;
+      object-fit: contain;
+    }
+
+    .main-nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .main-nav a {
+      color: rgba(255, 255, 255, .86);
+      font-size: 18px;
+      transition: color .2s;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--gold);
+    }
+
+    .quote-link {
+      margin-left: 38px;
+    }
+
+    .btn {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-light {
+      color: var(--red);
+      background: #fffaf2;
+    }
+
+    .arrow-dot {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 21px;
+      line-height: 1;
+      padding-bottom: 3px;
+      padding-right: 1px;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      margin-left: auto;
+      display: none;
+      place-items: center;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .nav-close,
+    .menu-backdrop {
+      display: none;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      width: 23px;
+      height: 2px;
+      display: block;
+      background: currentColor;
+      content: "";
+      transition: .2s;
+    }
+
+    .menu-toggle span {
+      margin: 5px 0;
+    }
+
+    .hero {
+      min-height: 703px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: #fff;
+      background: #34100a url("images/Index-banner.jpg") center top / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(32, 2, 1, .65) 0%, rgba(32, 2, 1, .28) 34%, transparent 59%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-top: 94px;
+    }
+
+    .hero-copy {
+      width: 590px;
+    }
+
+    .hero .script-line {
+      margin: 0 0 0 1px;
+      color: var(--gold);
+      font-family: "Parisienne", cursive;
+      font-size: 96px;
+      font-weight: 400;
+      line-height: .9;
+    }
+
+    .hero h1 {
+      margin: 9px 0 18px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 74px;
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .hero h1 .red {
+      color: var(--red);
+    }
+
+    .heart-text {
+      color: var(--red);
+      font-family: Arial, sans-serif;
+      font-size: .42em;
+      vertical-align: .15em;
+    }
+
+    .hero p {
+      max-width: 570px;
+      margin: 0 0 38px;
+      font-size: 25px;
+      font-weight: 300;
+      line-height: 1.22;
+    }
+
+    .hero .btn {
+      min-width: 174px;
+      font-size: 18px;
+    }
+
+    .section {
+      padding: 38px 0 48px;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1px;
+      color: var(--red);
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--muted);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .heading-rule {
+      width: 242px;
+      height: 16px;
+      margin: 2px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .heading-rule::before,
+    .heading-rule::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--red);
+    }
+
+    .heading-rule img {
+      width: 16px;
+      height: 14px;
+      object-fit: contain;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      min-width: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #f2a64d;
+      border-radius: 8px;
+      box-shadow: 0 3px 7px rgba(76, 34, 0, .13);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 15px rgba(76, 34, 0, .15);
+    }
+
+    .service-card img {
+      width: 100%;
+      aspect-ratio: 1.27;
+      object-fit: cover;
+    }
+
+    .service-body {
+      min-height: 102px;
+      padding: 10px 12px 12px;
+      text-align: center;
+      background: #fffaf4;
+      border-bottom: 3px double #f2b46b;
+    }
+
+    .service-body h3 {
+      margin: 0 0 4px;
+      color: var(--wine);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .service-body p {
+      margin: 0 auto;
+      max-width: 280px;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .packages {
+      padding: 34px 0 44px;
+      background: var(--cream);
+    }
+
+    .packages .section-head {
+      margin-bottom: 27px;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 39px;
+    }
+
+    .package-card {
+      min-height: 307px;
+      padding: 22px 32px 24px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #eea12f;
+      border-top: 5px solid var(--red);
+      border-radius: 5px;
+    }
+
+    .package-card:nth-child(even) {
+      border-top-color: var(--gold);
+    }
+
+    .package-card h3 {
+      margin: 0 0 3px;
+      color: var(--wine);
+      font: 400 25px/1.2 Georgia, serif;
+    }
+
+    .package-intro {
+      min-height: 57px;
+      margin: 0 0 12px;
+      color: #858585;
+      font-size: 17px;
+      line-height: 1.22;
+    }
+
+    .package-card ul {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .package-card li {
+      margin: 0 0 8px;
+      padding-left: 19px;
+      position: relative;
+      font-size: 14px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .package-card li::before {
+      content: "✾";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #b81442;
+      font-size: 12px;
+    }
+
+    .package-card .btn {
+      min-height: 34px;
+      margin: auto auto 0;
+      padding: 0 18px;
+      font-size: 16px;
+    }
+
+    .stats {
+      min-height: 121px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background: #ef9d00 url("images/Stat-BG.jpg") center / cover no-repeat;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .stat img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .stat-number {
+      font: 400 41px/1 Georgia, serif;
+    }
+
+    .stat-label {
+      margin-top: 2px;
+      font-size: 15px;
+    }
+
+    .gallery {
+      padding: 33px 0 42px;
+    }
+
+    .gallery .section-head {
+      margin-bottom: 29px;
+    }
+
+    .carousel {
+      position: relative;
+      padding: 0 48px;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-item {
+      margin: 0;
+      flex: 0 0 calc((100% - 96px) / 5);
+      aspect-ratio: .79;
+      overflow: hidden;
+      border-radius: 7px;
+      scroll-snap-align: start;
+      background: #eee;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-item:nth-child(2) img {
+      object-position: 53% center;
+    }
+
+    .gallery-item:nth-child(3) img {
+      object-position: center;
+    }
+
+    .gallery-item:nth-child(5) img {
+      object-position: 42% center;
+    }
+
+    .carousel-arrow {
+      width: 39px;
+      height: 39px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      color: #777;
+      background: #fff;
+      border: 1px solid #aaa;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .carousel-arrow:hover {
+      color: #fff;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .carousel-arrow.prev {
+      left: 0;
+    }
+
+    .carousel-arrow.next {
+      right: 0;
+    }
+
+    .carousel-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .gallery-action {
+      margin-top: 43px;
+      text-align: center;
+    }
+
+    .gallery-action .btn {
+      min-width: 225px;
+      min-height: 43px;
+      font-size: 18px;
+    }
+
+    .cta {
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background: #fffdf8 url("images/Layer 40.png") center / cover no-repeat;
+      border-bottom: 1px solid #c29137;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-script {
+      margin: 0 0 -5px;
+      color: var(--red);
+      font: 400 80px/1 "Parisienne", cursive;
+    }
+
+    .cta h2 {
+      margin: 0 0 10px;
+      color: #777;
+      font: 400 68px/1.08 "Playfair Display", Georgia, serif;
+    }
+
+    .cta p {
+      margin: 0 0 25px;
+      font-size: 22px;
+    }
+
+    .cta .btn {
+      min-width: 201px;
+      font-size: 19px;
+    }
+
+    .footer {
+      padding: 30px 0 39px;
+      color: #eee1df;
+      background: var(--footer);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr .95fr 1.3fr .95fr;
+      gap: 85px;
+    }
+
+    .footer-brand img {
+      width: 190px;
+      height: 66px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .footer-brand .description {
+      max-width: 230px;
+      margin-bottom: 29px;
+    }
+
+    .footer-title {
+      margin: 0 0 22px;
+      color: #fff;
+      font: 400 29px/1.2 Georgia, serif;
+    }
+
+    .footer-title::after {
+      content: "";
+      width: 50px;
+      height: 1px;
+      display: block;
+      margin-top: 7px;
+      background: var(--red);
+    }
+
+    .footer ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .footer li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color .2s;
+    }
+
+    .footer li a::before {
+      content: "◆";
+      color: var(--red);
+      font-size: 8px;
+    }
+
+    .footer li a:hover {
+      color: var(--gold);
+    }
+
+    .contact-line {
+      margin-bottom: 12px !important;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      margin-top: 19px;
+    }
+
+    .socials a {
+      width: 25px;
+      height: 25px;
+    }
+
+    .socials img {
+      width: 23px;
+      height: 23px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 1150px) {
+      .main-nav {
+        gap: 18px;
+      }
+
+      .main-nav a {
+        font-size: 16px;
+      }
+
+      .quote-link {
+        margin-left: 20px;
+      }
+
+      .service-grid {
+        gap: 17px;
+      }
+
+      .package-grid {
+        gap: 18px;
+      }
+
+      .package-card {
+        padding-inline: 20px;
+      }
+
+      .footer-grid {
+        gap: 38px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        width: min(100% - 32px, var(--container));
+      }
+
+      .site-header {
+        height: 86px;
+        position: fixed;
+        background: rgba(29, 2, 3, .96);
+      }
+
+      .logo,
+      .logo img {
+        width: 172px;
+        height: 62px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .main-nav {
+        position: fixed;
+        inset: 0 0 0 auto;
+        z-index: 31;
+        width: min(86vw, 360px);
+        height: 100dvh;
+        margin: 0;
+        padding: 92px 28px 28px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--footer);
+        box-shadow: -10px 0 28px rgba(0, 0, 0, .3);
+        transform: translateX(100%);
+        transition: transform .3s ease, visibility .3s ease;
+        visibility: hidden;
+      }
+
+      .main-nav.open {
+        transform: translateX(0);
+        visibility: visible;
+      }
+
+      .main-nav::before {
+        content: "Menu";
+        position: absolute;
+        top: 31px;
+        left: 28px;
+        color: var(--gold);
+        font: 400 28px/1 "Playfair Display", Georgia, serif;
+      }
+
+      .main-nav a {
+        padding: 16px 0;
+        color: rgba(255, 255, 255, .9);
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+      }
+
+      .nav-close {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        top: 22px;
+        right: 20px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .nav-close::before,
+      .nav-close::after {
+        width: 20px;
+        height: 2px;
+        position: absolute;
+        background: currentColor;
+        content: "";
+      }
+
+      .nav-close::before {
+        transform: rotate(45deg);
+      }
+
+      .nav-close::after {
+        transform: rotate(-45deg);
+      }
+
+      .menu-backdrop {
+        position: fixed;
+        display: block;
+        inset: 0;
+        z-index: 30;
+        background: rgba(0, 0, 0, .58);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s ease;
+      }
+
+      .menu-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .quote-link {
+        display: none;
+      }
+
+      .hero {
+        min-height: 660px;
+        background-position: 61% top;
+      }
+
+      .hero::after {
+        background: linear-gradient(90deg, rgba(32, 2, 1, .86), rgba(32, 2, 1, .5) 55%, rgba(32, 2, 1, .14));
+      }
+
+      .hero-content {
+        padding-top: 80px;
+      }
+
+      .hero-copy {
+        width: min(570px, 92%);
+      }
+
+      .hero h1 {
+        font-size: 64px;
+      }
+
+      .hero .script-line {
+        font-size: 78px;
+      }
+
+      .hero p {
+        font-size: 21px;
+      }
+
+      .service-grid,
+      .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 26px;
+        padding-block: 25px;
+      }
+
+      .stats {
+        min-height: 190px;
+      }
+
+      .gallery-item {
+        flex-basis: calc((100% - 30px) / 3);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .hero {
+        min-height: 610px;
+        align-items: flex-end;
+        padding-bottom: 65px;
+        background-position: 64% top;
+      }
+
+      .hero::after {
+        background: rgba(30, 1, 1, .52);
+      }
+
+      .hero-content {
+        padding-top: 0;
+      }
+
+      .hero-copy {
+        width: 100%;
+      }
+
+      .hero .script-line {
+        font-size: 64px;
+      }
+
+      .hero h1 {
+        margin-top: 8px;
+        font-size: clamp(45px, 13vw, 59px);
+        line-height: 1.04;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section,
+      .packages,
+      .gallery {
+        padding-block: 40px;
+      }
+
+      .eyebrow {
+        font-size: 20px;
+      }
+
+      .section-title {
+        font-size: 35px;
+      }
+
+      .service-grid,
+      .package-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        max-width: 360px;
+        margin-inline: auto;
+      }
+
+      .package-card {
+        min-height: 290px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .stat {
+        justify-content: flex-start;
+        width: 210px;
+        margin-inline: auto;
+      }
+
+      .gallery-item {
+        flex-basis: calc((100% - 12px) / 1.35);
+      }
+
+      .carousel {
+        padding-inline: 35px;
+      }
+
+      .carousel-track {
+        gap: 14px;
+      }
+
+      .carousel-arrow {
+        width: 32px;
+        height: 32px;
+      }
+
+      .cta {
+        min-height: 300px;
+      }
+
+      .cta-script {
+        font-size: 64px;
+      }
+
+      .cta h2 {
+        font-size: 42px;
+      }
+
+      .cta p {
+        font-size: 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .footer-brand .description {
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home" aria-label="Shuvayan home"><img src="images/logo.png" alt="Shuvayan"></a>
+      <nav class="main-nav" id="navMenu" aria-label="Main navigation">
+        <button class="nav-close" id="navClose" type="button" aria-label="Close navigation"></button>
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#policy">Policy</a>
+      </nav>
+      <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+      <a class="btn btn-red quote-link" href="#contact">Get Quote <span class="arrow-dot"
+          aria-hidden="true">›</span></a>
+      <button class="menu-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"
+        aria-controls="navMenu"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="script-line">We make</p>
+          <h1>Every moment<br>Un<span class="red">f</span>org<span class="red">e</span>table <span
+              class="heart-text">♥</span></h1>
+          <p>Shuvayan brings your dream celebration to life with creativity, elegance & flawless execution.</p>
+          <a class="btn btn-light" href="#contact">Get Quote <span class="arrow-dot" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2 class="section-title">Our Premium Services</h2>
+          <div class="heading-rule"><img src="images/heart.png" alt=""></div>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><img src="images/Service-thumb-01.jpg" alt="Traditional Vedic wedding lamp">
+            <div class="service-body">
+              <h3>Priest / Vedic Priests</h3>
+              <p>Experienced Bengali Vedic Priests.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Service-thumb-02.jpg" alt="Decorated Bengali wedding trays">
+            <div class="service-body">
+              <h3>Trey Decor</h3>
+              <p>Elegant and creative trey decor for the ritual.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Service-thumb-03.jpg" alt="Detailed bridal mehendi">
+            <div class="service-body">
+              <h3>Mehendi</h3>
+              <p>Intricate mehendi designs that add charm to your celebration.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/slide-thumb.jpg" alt="Bengali bridal makeover">
+            <div class="service-body">
+              <h3>Bridal Makeover</h3>
+              <p>Bridal looks that bring out your natural beauty & confidence.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Index-banner.jpg" alt="Wedding photography">
+            <div class="service-body">
+              <h3>Photography & Videography</h3>
+              <p>Candid moments, cinematic films & memories to cherish forever.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Service-thumb-02.jpg" alt="Wedding venue decorations">
+            <div class="service-body">
+              <h3>Decorations</h3>
+              <p>Stunning decor setup that reflects your personality.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Service-thumb-01.jpg" alt="Wedding food and beverages">
+            <div class="service-body">
+              <h3>Food & Beverages</h3>
+              <p>Delicious food & refreshing beverages to delight your guests.</p>
+            </div>
+          </article>
+          <article class="service-card"><img src="images/Index-banner.jpg" alt="Decorated wedding car">
+            <div class="service-body">
+              <h3>Car Service</h3>
+              <p>Comfortable car service for your occasion.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="packages" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">We Offer</p>
+          <h2 class="section-title">Best Packages</h2>
+          <div class="heading-rule"><img src="images/heart.png" alt=""></div>
+        </div>
+        <div class="package-grid">
+          <article class="package-card">
+            <h3>Basic Package</h3>
+            <p class="package-intro">Perfect for: Budget-friendly intimate weddings includes:</p>
+            <ul>
+              <li>Bridal mehendi</li>
+              <li>Bridal makeover</li>
+              <li>Traditional photography</li>
+              <li>Standard Bengali catering...</li>
+            </ul><button class="btn btn-red" type="button">Check details</button>
+          </article>
+          <article class="package-card">
+            <h3>Mid Package</h3>
+            <p class="package-intro">Perfect for: Small to medium family weddings</p>
+            <ul>
+              <li>Trey Decoration</li>
+              <li>Bridal Mehendi</li>
+              <li>Bridal makeover</li>
+              <li>Digital invitation card...</li>
+            </ul><button class="btn btn-red" type="button">Check details</button>
+          </article>
+          <article class="package-card">
+            <h3>Standard Package</h3>
+            <p class="package-intro">Perfect for: Elegant weddings with premium experience</p>
+            <ul>
+              <li>Wedding planning assistance</li>
+              <li>Premium bridal makeover</li>
+              <li>Bride + 4 member mehendi</li>
+              <li>Theme decoration...</li>
+            </ul><button class="btn btn-red" type="button">Check details</button>
+          </article>
+          <article class="package-card">
+            <h3>Premium Package</h3>
+            <p class="package-intro">Perfect for: Luxury, stress-free dream weddings</p>
+            <ul>
+              <li>Priest / Baidik (Lady)</li>
+              <li>Grand bride & groom entry</li>
+              <li>LED screen</li>
+              <li>Premium buffet...</li>
+            </ul><button class="btn btn-red" type="button">Check details</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Company statistics">
+      <div class="container stats-grid">
+        <div class="stat"><img src="images/stat-icon-01.png" alt="">
+          <div>
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Successful Event</div>
+          </div>
+        </div>
+        <div class="stat"><img src="images/stat-icon-02.png" alt="">
+          <div>
+            <div class="stat-number">75+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+        </div>
+        <div class="stat"><img src="images/stat-icon-03.png" alt="">
+          <div>
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Expert Team</div>
+          </div>
+        </div>
+        <div class="stat"><img src="images/stat-icon-04.png" alt="">
+          <div>
+            <div class="stat-number">6 yrs+</div>
+            <div class="stat-label">Experience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Our Work</p>
+          <h2 class="section-title">Moments we create</h2>
+          <div class="heading-rule"><img src="images/heart.png" alt=""></div>
+        </div>
+        <div class="carousel">
+          <button class="carousel-arrow prev" id="leftArrow" type="button" aria-label="Previous gallery image"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="m15 18-6-6 6-6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg></button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+              <figure class="gallery-item"><img src="images/slide-thumb.jpg" alt="Bride in traditional Bengali attire">
+              </figure>
+              <figure class="gallery-item"><img src="images/Index-banner.jpg" alt="Wedding couple beneath floral decor">
+              </figure>
+              <figure class="gallery-item"><img src="images/Service-thumb-03.jpg" alt="Bridal mehendi detail"></figure>
+              <figure class="gallery-item"><img src="images/slide-thumb.jpg" alt="Bengali bride portrait"></figure>
+              <figure class="gallery-item"><img src="images/Index-banner.jpg" alt="Wedding portrait"></figure>
+              <figure class="gallery-item"><img src="images/Service-thumb-02.jpg" alt="Wedding ceremony details">
+              </figure>
+            </div>
+          </div>
+          <button class="carousel-arrow next" id="rightArrow" type="button" aria-label="Next gallery image"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="m9 6 6 6-6 6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg></button>
+        </div>
+        <div class="gallery-action"><a class="btn btn-red" href="#gallery">View full Gallery</a></div>
+      </div>
+    </section>
+
+    <section class="cta" id="about">
+      <div class="container cta-content">
+        <p class="cta-script">Let's plan your</p>
+        <h2>Dream Celebration <span class="heart-text">♡</span></h2>
+        <p>From ideas to execution, we are with you at every step to make it perfect.</p>
+        <a class="btn btn-red" href="#contact">Enquire Now <span class="arrow-dot" aria-hidden="true">›</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="images/logo.png" alt="Shuvayan">
+        <p class="description">We turn your dream into reality with creativity, elegance & flawless execution.</p>
+        <p>Copyright reserved @ shuvayan</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Quick Links</h2>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#policy">Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Our Services</h2>
+        <ul>
+          <li><a href="#services">Digital Invitation Card</a></li>
+          <li><a href="#services">Priests</a></li>
+          <li><a href="#services">Trey Decoration</a></li>
+          <li><a href="#services">Mahendi Artists</a></li>
+          <li><a href="#services">Bridal Makeover</a></li>
+          <li><a href="#services">Photography & Videography</a></li>
+          <li><a href="#services">Venue Decoration</a></li>
+          <li><a href="#services">Food & Beverages</a></li>
+          <li><a href="#services">Car & Bus</a></li>
+        </ul>
+      </div>
+      <div id="policy">
+        <h2 class="footer-title">Contact Us</h2>
+        <p class="contact-line"><a href="tel:+917439442349">7439442349</a></p>
+        <p class="contact-line"><a href="mailto:enquiry.shuvayan@gmail.com">enquiry.shuvayan@gmail.com</a></p>
+        <div class="socials"><a href="#" aria-label="Facebook"><img src="images/Social-FB.png" alt=""></a><a href="#"
+            aria-label="Instagram"><img src="images/Social-INSTA.png" alt=""></a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
